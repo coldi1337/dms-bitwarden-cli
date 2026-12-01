@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import qs.Widgets as DmsWidgets
+import qs.DCommon.Widgets as DmsWidgets
 import "."
 
 // The button. One component for every clickable thing in the kit.
@@ -112,7 +112,7 @@ BorderSurface {
 
   color: "transparent"
   borderSpec: Border.none()
-  DmsWidgets.DankButton {
+  DmsWidgets.DButton {
     id: nativeButton
     anchors.fill: parent
     text: ""

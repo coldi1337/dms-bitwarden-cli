@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -22,7 +23,7 @@ PluginComponent {
         Item {
             implicitWidth: root.iconSize
             implicitHeight: root.widgetThickness
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: root.vault?.status === "unlocked" ? "shield" : "lock"
                 size: root.iconSize
@@ -34,7 +35,7 @@ PluginComponent {
         Item {
             implicitWidth: root.widgetThickness
             implicitHeight: root.iconSize
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: root.vault?.status === "unlocked" ? "shield" : "lock"
                 size: root.iconSize
