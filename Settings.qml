@@ -4,9 +4,10 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 PluginSettings {
     pluginId: "bitwarden"
-    DankButton {
+    DButton {
         text: Tr.text("Open Bitwarden settings")
         iconName: "settings"
         enabled: PluginService.pluginDaemonInstances["bitwarden"] !== undefined

@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Widgets as DmsWidgets
+import qs.DCommon.Widgets as DmsWidgets
 import "."
 
 // Bare on/off switch: a track with a sliding knob and no label. This is the
@@ -66,7 +66,7 @@ Item {
   implicitWidth: trackWidth + _pad * 2
   implicitHeight: trackHeight + _pad * 2
 
-  DmsWidgets.DankToggle {
+  DmsWidgets.DToggle {
     id: nativeToggle
     anchors.centerIn: parent
     checked: root.checked

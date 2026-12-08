@@ -45,7 +45,7 @@ Translations are shipped in `translations/de.json` and loaded through DMS's plug
 
 ## Requirements
 
-- DankMaterialShell **1.6.0 or newer** and Quickshell.
+- DankMaterialShell **2.0.0 or newer** and Quickshell.
 - The official Bitwarden CLI (`bw`) and `jq`.
 - `wl-copy` and `wl-paste` from `wl-clipboard` for bounded clipboard operations.
   The panel reports a copy as failed instead of claiming success when they are

@@ -39,7 +39,7 @@ Item {
         anchors.fill: parent
     }
 
-    Dms.DankPopout {
+    Dms.DPopout {
         id: popup
         layerNamespace: "dms:bitwarden"
         screen: root.targetScreen
