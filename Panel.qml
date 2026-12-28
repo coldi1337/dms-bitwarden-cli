@@ -3708,7 +3708,7 @@ Item {
                         id: rowOrgTag
                         textFormat: Text.PlainText
                         visible: Boolean(itemData.organizationId)
-                        text: (Model.collectionNames(root.vault.collections, itemData.collectionIds).length ? "· \u{F0253} " : "· 󰓹 ")
+                        text: (Model.collectionNames(root.vault.collections, itemData.collectionIds).length ? "· \u{F0253}  " : "· 󰓹  ")
                           + (Model.orgPlaceLabel(itemData, root.vault.organizations, root.vault.collections) || Tr.text("Organization"))
                         color: DmsColor.accent
                         font.family: root.fontFamily
@@ -3725,7 +3725,7 @@ Item {
                         textFormat: Text.PlainText
                         // Only worth showing when it is not already implied by the filter.
                         visible: Boolean(itemData.folderId) && root.vault.selectedFolder === "all"
-                        text: "· 󰉋 " + Model.folderName(root.vault.folders, itemData.folderId)
+                        text: "· 󰉋  " + Model.folderName(root.vault.folders, itemData.folderId)
                         color: root.dim
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.caption
@@ -4237,7 +4237,7 @@ Item {
                       textFormat: Text.PlainText
                       visible: Boolean(root.vault.detailItem && root.vault.detailItem.organizationId)
                       text: root.vault.detailItem
-                        ? "• 󰓹 " + (Model.nameById(root.vault.organizations, root.vault.detailItem.organizationId)
+                        ? "• 󰓹  " + (Model.nameById(root.vault.organizations, root.vault.detailItem.organizationId)
                           || Tr.text("Shared Organization"))
                         : ""
                       color: DmsColor.accent
@@ -4251,7 +4251,7 @@ Item {
                       readonly property var names: root.vault.detailItem
                         ? Model.collectionNames(root.vault.collections, root.vault.detailItem.collectionIds) : []
                       visible: names.length > 0
-                      text: "• \u{F0253} " + names.join(", ")
+                      text: "• \u{F0253}  " + names.join(", ")
                       color: DmsColor.accent
                       font.family: root.fontFamily
                       font.pixelSize: Style.font.caption
@@ -4262,7 +4262,7 @@ Item {
                       textFormat: Text.PlainText
                       visible: Boolean(root.vault.detailItem && root.vault.detailItem.folderId)
                       text: root.vault.detailItem
-                        ? "• 󰉋 " + Model.folderName(root.vault.folders, root.vault.detailItem.folderId)
+                        ? "• 󰉋  " + Model.folderName(root.vault.folders, root.vault.detailItem.folderId)
                         : ""
                       color: root.dim
                       font.family: root.fontFamily
