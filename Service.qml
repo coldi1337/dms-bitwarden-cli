@@ -2599,6 +2599,16 @@ Item {
   // The last announced grants, and a view re-derived each tick so countdowns
   // move and lapsed grants disappear.
   property var sshGrantsAnnounced: []
+  // Session-only: never persist consent or issue a reusable helper grant.
+  property bool sshAllowAllUntilLock: false
+  readonly property bool sshSessionAvailable: status === "unlocked" && session !== ""
+    && !screenIsLocked && sshAgentEnabled && sshAgentPhase === "ready"
+  onSshSessionAvailableChanged: if (!sshSessionAvailable) sshAllowAllUntilLock = false
+
+  function allowSshUntilLock() {
+    if (sshSessionAvailable && !sshPrompt && !sshUnlockRequest)
+      sshAllowAllUntilLock = true
+  }
   property double sshGrantTick: 0
   readonly property var sshGrants: Model.sshAgentGrantsAt(sshGrantsAnnounced, sshGrantTick)
   property var sshCooldown: Model.sshAgentCooldownInitial()
@@ -2753,6 +2763,13 @@ Item {
     syncLoginFieldsToState()
   }
 
+  function approveSshAndFuture(batchToken) {
+    if (!root.sshPrompt || !root.sshSessionAvailable || !batchToken
+        || batchToken !== root.sshApprovalBatchToken || !sshAgentMayPrompt()) return
+    root.sshAllowAllUntilLock = true
+    approveSshRequest(0)
+  }
+
   function approveSshRequest(grantSeconds, untilScreenLock) {
     if (!sshPrompt) return
     sshAgentWrite(Model.sshAgentApproveLine(sshPrompt.requestId, grantSeconds, untilScreenLock === true && sshPrompt.grantUntilScreenLock === true))
@@ -2853,6 +2870,7 @@ Item {
   }
 
   function revokeAllSshGrants() {
+    root.sshAllowAllUntilLock = false
     sshAgentWrite(Model.sshAgentRevokeGrantsLine())
   }
 
@@ -2881,6 +2899,10 @@ Item {
         sshAgentWrite(Model.sshAgentDenyLine(message.requestId))
         return
       }
+      if (root.sshAllowAllUntilLock && root.sshSessionAvailable) {
+        sshAgentWrite(Model.sshAgentApproveLine(message.requestId, 0))
+        return
+      }
       if (adoptSshPrompt(message)) return
       if (root.sshPrompt !== null) {
         root.sshPromptQueue = Model.sshAgentEnqueuePrompt(root.sshPromptQueue, message, 4)
@@ -2894,6 +2916,10 @@ Item {
         sshAgentWrite(Model.sshAgentUnlockCancelledLine(message.requestId))
         return
       }
+      // The vault is already unlocked. Let the helper finish reloading keys
+      // silently; it answers listings and resubmits signatures for approval.
+      // Recheck consent on that new request, not on the held request ID.
+      if (root.sshAllowAllUntilLock && root.sshSessionAvailable) return
       if (root.sshUnlockRequest !== null) {
         root.sshUnlockQueue = Model.sshAgentEnqueuePrompt(root.sshUnlockQueue, message, 4)
         return
@@ -3064,6 +3090,7 @@ Item {
   // Every vault transition reaches the companion here: deny first, cancel work
   // in flight, then lock. Never waits on the helper.
   function applySshAgentLifecycle(event) {
+    if (event !== "startup") root.sshAllowAllUntilLock = false
     var action = Model.sshAgentLifecycleTransition(event, sshAgentVaultContext())
 
     if (action.cancelLoad) cancelSshAgentLoad()
